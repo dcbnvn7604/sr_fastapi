@@ -1,7 +1,8 @@
 from fastapi import FastAPI
 
+from sr.router import home
+
+
 app = FastAPI()
 
-@app.get("/health")
-def health():
-    return 
+app.include_router(home.router)

@@ -27,7 +27,7 @@ config.set_main_option('sqlalchemy.url', f"postgresql://{db_user}:{db_pw}@{db_ho
 # for 'autogenerate' support
 # from myapp import mymodel
 # target_metadata = mymodel.Base.metadata
-from model import Base
+from sr.model import Base
 target_metadata = Base.metadata
 
 # other values from the config, defined by the needs of env.py,
