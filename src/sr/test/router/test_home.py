@@ -21,3 +21,10 @@ def test_user(db_session):
     assert response.status_code == 200
     jsoned = response.json()
     assert len(jsoned) == 1
+
+
+def test_exception():
+    response = client.get("/exception")
+    assert response.status_code == 500
+    jsoned = response.json()
+    assert jsoned["error"] == "server_error"
