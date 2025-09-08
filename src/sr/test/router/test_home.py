@@ -39,3 +39,17 @@ def test_secure(user1):
     assert response.status_code == 401
     response = client.get("/secure", headers={"Authorization": f"Bearer {token}"})
     assert response.status_code == 200
+    response = client.get("/admin", headers={"Authorization": f"Bearer {token}"})
+    assert response.status_code == 401
+
+
+def test_admin(db_session):
+    admin = User(id=1, username="admin1", password=hash_password("apassword1"), role="admin")
+    db_session.add(admin)
+    db_session.commit()
+
+    response = client.post("/authen", json={"username": "admin1", "password": "apassword1"})
+    token = response.json()["token"]
+    response = client.get("/admin", headers={"Authorization": f"Bearer {token}"})
+    assert response.status_code == 200
+

@@ -2,7 +2,7 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 from sqlalchemy.exc import NoResultFound
 
-from sr.depends import UserRepoDep, CurrentUser
+from sr.depends import UserRepoDep, CurrentUser, CurrentAdmin
 from sr.security import verify_password, create_token
 
 
@@ -40,4 +40,9 @@ def authen(user_repo: UserRepoDep, data: AuthenRequest):
 
 @router.get("/secure")
 def secure(user: CurrentUser):
+    return
+
+
+@router.get("/admin")
+def admin(user: CurrentAdmin):
     return

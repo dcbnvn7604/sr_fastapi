@@ -39,3 +39,12 @@ def get_current_user(token: Annotated[str, Depends(oauth2_scheme)], user_repo: U
 
 
 CurrentUser = Annotated[User, Depends(get_current_user)]
+
+
+def get_current_admin(user: CurrentUser):
+    if user.role != 'admin':
+        raise HTTPException(status_code=401)
+    return user
+
+
+CurrentAdmin = Annotated[User, Depends(get_current_admin)]
