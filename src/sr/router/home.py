@@ -1,7 +1,7 @@
 from fastapi import APIRouter
 from pydantic import BaseModel, ConfigDict
 
-from sr.depends import CategoryRepoDep, UserRepoDep
+from sr.depends import CategoryRepoDep, RawRepoDep, UserRepoDep
 
 
 router = APIRouter()
@@ -43,3 +43,15 @@ def lazy(category_repo: CategoryRepoDep):
 @router.get("/eager")
 def eager(category_repo: CategoryRepoDep):
     return ReslationResponse(categories=category_repo.eager())
+
+
+@router.get("/sql")
+def sql(raw_repo: RawRepoDep):
+    result = raw_repo.sql()
+    return [
+        {
+            "id": r.id,
+            "count": r.count
+        }
+        for r in result
+    ]

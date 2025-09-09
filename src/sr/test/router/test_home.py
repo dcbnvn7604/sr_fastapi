@@ -51,3 +51,8 @@ def test_lazy(db_session):
     jsoned = response.json()
     assert len(jsoned["categories"]) == 2
     assert len(jsoned["categories"][0]["products"]) == 2
+
+    response = client.get("/sql")
+    assert response.status_code == 200
+    jsoned = response.json()
+    assert len(jsoned) == 2

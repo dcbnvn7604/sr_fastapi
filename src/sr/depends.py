@@ -3,7 +3,7 @@ from fastapi import Depends
 from sqlalchemy.orm import Session
 
 from sr.database import engine
-from sr.repository import UserRepo, CategoryRepo
+from sr.repository import RawRepo, UserRepo, CategoryRepo
 
 
 def get_db_session():
@@ -26,3 +26,10 @@ def get_category_repo(db_session: DBSessionDep):
 
 
 CategoryRepoDep = Annotated[CategoryRepo, Depends(get_category_repo)]
+
+
+def get_raw_repo(db_session: DBSessionDep):
+    return RawRepo(db_session)
+
+
+RawRepoDep = Annotated[RawRepo, Depends(get_raw_repo)]
