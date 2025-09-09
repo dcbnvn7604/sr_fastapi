@@ -1,6 +1,7 @@
 from fastapi import APIRouter
+from pydantic import BaseModel, ConfigDict
 
-from sr.depends import UserRepoDep
+from sr.depends import CategoryRepoDep, UserRepoDep
 
 
 router = APIRouter()
@@ -9,6 +10,36 @@ router = APIRouter()
 def health():
     return
 
+
 @router.get("/users")
 def get_users(user_repo: UserRepoDep):
     return user_repo.all()
+
+
+class ProductJson(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    name: str
+    description: str
+
+
+class CategoryJson(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    name: str
+    description: str
+    products: list[ProductJson] = []
+
+
+class ReslationResponse(BaseModel):
+    categories: list[CategoryJson]
+
+
+@router.get("/lazy")
+def lazy(category_repo: CategoryRepoDep):
+    return ReslationResponse(categories=category_repo.all())
+
+
+@router.get("/eager")
+def eager(category_repo: CategoryRepoDep):
+    return ReslationResponse(categories=category_repo.eager())
